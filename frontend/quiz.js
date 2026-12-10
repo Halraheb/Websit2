@@ -90,6 +90,7 @@ function renderQuiz(){
    ?`<div class="qtext">قارن بين القيمتين:</div>${q.g?`<div class="given">المعطيات: ${qx(q.g)}</div>`:""}
      <div class="cmp"><div><span>القيمة الأولى</span><strong>${qx(q.v1)}</strong></div><div><span>القيمة الثانية</span><strong>${qx(q.v2)}</strong></div></div>`
    :`${q.p?`<div class="passage">${qx(q.p)}</div>`:""}${SECTION_PROMPT[q.s]?`<div class="given">${SECTION_PROMPT[q.s]}</div>`:""}<div class="qtext${q.p?" small":""}">${qx(q.t)}</div>`;
+  const figs=q.fig?`<div class="qfigs">${[].concat(q.fig).map(figureSVG).join("")}</div>`:"";
   const aw=S.awarded[S.idx]||[];
   view.innerHTML=`
   <div class="qhead">
@@ -97,7 +98,7 @@ function renderQuiz(){
     <div class="timer"><button class="ghost" id="pause" type="button">إيقاف مؤقت</button><button class="ghost" id="reset" type="button">إعادة الوقت</button><span class="clock" id="clock" aria-live="off">${ar(S.left)}</span></div>
   </div>
   <div class="bar" id="bar"><i style="width:${S.left/S.secs*100}%"></i></div>
-  ${body}
+  ${body}${figs}
   <div class="opts">${opts.map((o,i)=>{let c="";if(rev&&i===q.a)c="right";else if(rev&&i===pick)c="wrong";else if(i===pick)c="picked";
     return `<button type="button" class="opt ${c}" data-o="${i}" ${rev?"disabled":""}><span class="k">${LETTERS[i]}</span><span>${qx(o)}</span></button>`}).join("")}</div>
   ${rev?`<div class="sol">${S.mode==="solo"?(pick===q.a?`<b>إجابة صحيحة!</b> `:(pick===undefined?`<b style="color:var(--wrong)">انتهى الوقت.</b> `:`<b style="color:var(--wrong)">إجابة خاطئة.</b> `)):""}<b>الإجابة الصحيحة: ${LETTERS[q.a]}</b> — ${qx(q.sol)}</div>
